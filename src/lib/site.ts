@@ -8,16 +8,19 @@ export const site = {
 	roles: ['Father', 'Engineer', 'Scientist', 'Logician', 'Manager', 'Founder'],
 	fields: [
 		'Higher-Order Logics',
+		'Modal Logics',
 		'Proof Theory',
 		'Automated Reasoning',
 		'Formal Methods',
 		'Artificial Intelligence',
+		'Astrophysics',
 		'FinTech',
-		'Stablecoins',
 		'Digital Assets',
+		'Cryptocurrencies',
+		'Stablecoins',
 		'Blockchains',
-		'Decentralized Systems',
-		'Autonomous Systems'
+		'Distributed Ledger Technologies',
+		'Decentralization and Autonomy'
 	]
 };
 
@@ -25,7 +28,8 @@ export const profiles = [
 	{ label: 'GitHub', url: 'https://github.com/Zahnentferner' },
 	{ label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=m8dFEawAAAAJ' },
 	{ label: 'DBLP', url: 'https://dblp.org/pers/hd/p/Paleo:Bruno_Woltzenlogel' },
-	{ label: 'LinkedIn', url: 'https://www.linkedin.com/in/brunowp' }
+	{ label: 'LinkedIn', url: 'https://www.linkedin.com/in/brunowp' },
+	{ label: 'Telegram', url: 'https://t.me/Zahnentferner' }
 ];
 
 /** Every page except the home page. Drives the tabs, home buttons, sitemap and llms.txt. */
