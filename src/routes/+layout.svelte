@@ -6,7 +6,7 @@
 	import '../app.css';
 	import { page } from '$app/state';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
-	import { site, tabs } from '#lib/site.ts';
+	import { profiles, site, tabs } from '#lib/site.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -34,7 +34,12 @@
 <footer>
 	<div class="wrap">
 		<span>{site.name}</span>
-		<a href="mailto:{site.email}">{site.email}</a>
+		<ul>
+			<li><a class="pill" href="mailto:{site.email}">Email</a></li>
+			{#each profiles as { label, url } (url)}
+				<li><a class="pill" href={url} rel="me">{label}</a></li>
+			{/each}
+		</ul>
 	</div>
 </footer>
 
@@ -118,8 +123,15 @@
 	footer .wrap {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		justify-content: space-between;
-		gap: 0.5rem 2rem;
+		gap: 1rem 2rem;
 		padding-block: 1.75rem;
+	}
+
+	footer ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
 	}
 </style>

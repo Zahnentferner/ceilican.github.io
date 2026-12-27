@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
 	import { home } from '#lib/schema.ts';
-	import { profiles, site, tabs } from '#lib/site.ts';
+	import { site, tabs } from '#lib/site.ts';
 </script>
 
 <Seo
@@ -13,17 +13,8 @@
 	<img src="/portrait.jpg" width="360" height="400" alt="Portrait of {site.name}" fetchpriority="high" />
 	<div>
 		<h1>{site.name}</h1>
-		<p class="tagline">{site.tagline}</p>
-		<ul class="positions">
-			<li>Founder and Director, <a href="https://aossie.org">AOSSIE</a></li>
-			<li>Founder and Director of R&amp;D, <a href="https://stability.nexus">Stability Nexus</a></li>
-		</ul>
-		<ul class="profiles">
-			<li><a class="pill" href="mailto:{site.email}">Email</a></li>
-			{#each profiles as { label, url } (url)}
-				<li><a class="pill" href={url} rel="me">{label}</a></li>
-			{/each}
-		</ul>
+		<p class="roles">{site.roles.join(', ')}</p>
+		<p class="fields">{site.fields.join(', ')}.</p>
 	</div>
 </div>
 
@@ -55,23 +46,16 @@
 		border-bottom: 6px solid var(--accent);
 	}
 
-	.positions {
-		margin-top: 1rem;
-		font-size: 1.15rem;
-		color: var(--text-muted);
+	.roles {
+		margin-top: 0.9rem;
+		font-family: var(--serif);
+		font-size: 1.4rem;
+		line-height: 1.35;
 	}
 
-	.profiles {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-		margin-top: 1.5rem;
-	}
-
-	.tagline {
-		max-width: 36rem;
+	.fields {
 		margin-top: 0.8rem;
-		font-size: 1.15rem;
+		color: var(--text-muted);
 	}
 
 	.tabs {

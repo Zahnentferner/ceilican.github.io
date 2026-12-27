@@ -2,8 +2,23 @@ export const site = {
 	url: 'https://paleo.woltzenlogel.org',
 	name: 'Dr. Bruno Woltzenlogel Paleo',
 	email: 'bruno@aossie.org',
+	/** Used in page metadata and llms.txt; the home page shows roles and fields. */
 	tagline:
-		'Logician and computer scientist working on automated reasoning, proof theory and formally verified blockchain protocols.'
+		'Logician and computer scientist working on automated reasoning, proof theory and formally verified blockchain protocols.',
+	roles: ['Father', 'Engineer', 'Scientist', 'Logician', 'Manager', 'Founder'],
+	fields: [
+		'Higher-Order Logics',
+		'Proof Theory',
+		'Automated Reasoning',
+		'Formal Methods',
+		'Artificial Intelligence',
+		'FinTech',
+		'Stablecoins',
+		'Digital Assets',
+		'Blockchains',
+		'Decentralized Systems',
+		'Autonomous Systems'
+	]
 };
 
 export const profiles = [

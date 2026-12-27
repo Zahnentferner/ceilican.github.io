@@ -1,7 +1,6 @@
 import { publications } from '#lib/publications.ts';
 import { site, profiles, tabs } from '#lib/site.ts';
 import { software } from '#lib/software.ts';
-import { topics } from '#lib/topics.ts';
 
 const personId = `${site.url}/#person`;
 const ref = { '@id': personId };
@@ -28,7 +27,7 @@ export const person = {
 		'TU Dresden',
 		'Technological Institute of the Brazilian Air Force (ITA)'
 	].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
-	knowsAbout: ['Automated reasoning', 'Proof theory', ...topics.map((t) => t.name)],
+	knowsAbout: site.fields,
 	sameAs: profiles.map((p) => p.url)
 };
 
