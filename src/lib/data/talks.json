@@ -1,0 +1,370 @@
+[
+	{
+		"year": 2025,
+		"kind": "Invited",
+		"title": "Ethereum Classic Stable Dollar: a Djed-based Stablecoin",
+		"event": "World Digital Mining Summit"
+	},
+	{
+		"year": 2025,
+		"kind": "Invited",
+		"title": "Issues in Stablecoin Regulations?",
+		"event": "BGIN Blockchain Conference"
+	},
+	{
+		"year": 2025,
+		"kind": "Contributed",
+		"title": "Bene FundRaising Platform",
+		"event": "Ergo Hackathon"
+	},
+	{
+		"year": 2024,
+		"kind": "Invited",
+		"title": "Gluon Gold on Ergo: Development Update",
+		"url": "https://www.youtube.com/watch?v=lkyQMO5DZAQ",
+		"event": "Ergoverssary Conference"
+	},
+	{
+		"year": 2024,
+		"kind": "Contributed",
+		"title": "Djed Alliance's Proposals",
+		"url": "https://www.youtube.com/live/STIy6wxwqVw?si=Ie4mu2tMxEW2vBRz&t=1789",
+		"event": "Cardano Japan IdeaFest"
+	},
+	{
+		"year": 2024,
+		"kind": "Contributed",
+		"title": "Testnet Demo of Gluon Gold on Ergo",
+		"url": "https://www.youtube.com/watch?v=IHaOfucxzxw",
+		"event": "Ergo Summit"
+	},
+	{
+		"year": 2024,
+		"kind": "Podcast",
+		"title": "Ethereum Classic Stable Dollar",
+		"url": "https://x.com/ETCGrantsDao/status/1830565603947807036",
+		"event": "With Andrea Dal Mas, Xmei Lin and David Kim. 60-min Twitter Space about Ethereum Classic Stable Dollar's launch"
+	},
+	{
+		"year": 2024,
+		"kind": "Podcast",
+		"title": "Gold On-Chain",
+		"url": "https://x.com/ergo_platform/status/1821939580808974808",
+		"event": "With Alexander Chepurnoy and qx(). 60-min Twitter Space about Gluon Gold on Ergo, dexyGold, Ergo's gold oracle and gold-pegged stablecoins in general"
+	},
+	{
+		"year": 2024,
+		"kind": "Podcast",
+		"title": "Dapp Central's Interview about Catalyst Proposals",
+		"url": "https://www.youtube.com/watch?v=20nNW5TR3jw",
+		"event": "38-min interview about Djed, Gluon, hodlCoin and the 6 Catalyst proposals of The Stable Order"
+	},
+	{
+		"year": 2024,
+		"kind": "Podcast",
+		"title": "Learn Cardano Podcast's Interview about Catalyst Proposals",
+		"url": "https://www.youtube.com/watch?v=k8EmxRvvv5g",
+		"event": "24-min interview about Djed, Gluon, hodlCoin and the 6 Catalyst proposals of The Stable Order"
+	},
+	{
+		"year": 2024,
+		"kind": "Podcast",
+		"title": "Proof of Integrity Twitter Space",
+		"url": "https://x.com/APRENDOlatam/status/1791187116124262669",
+		"event": "60-min Twitter Space about Djed and the 6 Catalyst proposals"
+	},
+	{
+		"year": 2024,
+		"kind": "Podcast",
+		"title": "Blueshift AMA",
+		"url": "https://twitter.com/i/spaces/1RDGllRjOOkGL/peek",
+		"event": "Twitter Space about the Djed Alliance"
+	},
+	{
+		"year": 2024,
+		"kind": "Podcast",
+		"title": "Gluon, Djed, Ergo Dev Update",
+		"url": "https://youtu.be/JVLGw5q3Uww",
+		"event": "With qx(). 60-min conversation about Djed and Gluon"
+	},
+	{
+		"year": 2023,
+		"kind": "Invited",
+		"title": "Gluon W±",
+		"url": "https://www.youtube.com/watch?v=tnvm1we6xts",
+		"event": "Ergoverssary Conference"
+	},
+	{
+		"year": 2023,
+		"kind": "Invited",
+		"title": "hodlCoin: a Financial Game",
+		"url": "https://www.youtube.com/watch?v=D7L7h7EOIow",
+		"event": "Ergoverssary Conference"
+	},
+	{
+		"year": 2022,
+		"kind": "Invited",
+		"title": "Ideas for Improvements of the Djed Stablecoin Protocol",
+		"url": "https://www.youtube.com/watch?v=yTgapwydOW0",
+		"event": "Ergo Summit"
+	},
+	{
+		"year": 2022,
+		"kind": "Invited",
+		"title": "Panelist in a Discussion Panel about Stablecoins",
+		"event": "BGIN Blockchain Conference"
+	},
+	{
+		"year": 2021,
+		"kind": "Invited",
+		"title": "A Pegged and Crypto-Backed Algorithmic Stablecoin",
+		"url": "https://youtu.be/zG-rxMCDIa0?t=8367",
+		"event": "Ergo Summit"
+	},
+	{
+		"year": 2017,
+		"kind": "Seminar",
+		"title": "Conflict Resolution",
+		"event": "Cybersecurity Lab of the Nanyang Technological University, Singapore"
+	},
+	{
+		"year": 2017,
+		"kind": "Contributed",
+		"title": "Proof Search in Conflict Resolution",
+		"event": "2nd Conference on Artificial Intelligence and Theorem Proving, Obergurgl, Austria"
+	},
+	{
+		"year": 2016,
+		"kind": "Invited",
+		"title": "First-Order Conflict Driven Clause Learning from a Proof-Theoretical Perspective",
+		"event": "Dagstuhl Seminar on the Universality of Proofs, Dagstuhl, Germany"
+	},
+	{
+		"year": 2016,
+		"kind": "Invited",
+		"title": "Ancient History of the Quest for Universality of Proofs",
+		"event": "Dagstuhl Seminar on the Universality of Proofs, Dagstuhl, Germany"
+	},
+	{
+		"year": 2016,
+		"kind": "Seminar",
+		"title": "Computer-Assisted Metaphysics",
+		"event": "Monash University, Melbourne, Australia"
+	},
+	{
+		"year": 2016,
+		"kind": "Seminar",
+		"title": "Contextual Natural Deduction",
+		"event": "McGill University, Montreal, Canada"
+	},
+	{
+		"year": 2016,
+		"kind": "Contributed",
+		"title": "Para-Disagreement Logics",
+		"event": "16th Studia Logica Trends in Logic Conference, Campinas, Brazil"
+	},
+	{
+		"year": 2016,
+		"kind": "Contributed",
+		"title": "The Inconsistency in Gödel's Ontological Argument: A Success Story for AI in Metaphysics",
+		"event": "25th International Joint Conference on Artificial Intelligence (IJCAI), New York, USA"
+	},
+	{
+		"year": 2015,
+		"kind": "Invited",
+		"title": "Panelist in the Discussion Panel about de Bruijn's Principle",
+		"event": "4th PxTP Workshop, Berlin, Germany"
+	},
+	{
+		"year": 2015,
+		"kind": "Contributed",
+		"title": "Implementation and Evaluation of Contextual Natural Deduction for Minimal Logic",
+		"event": "10th Ershov Informatics Conference: Perspective on System Informatics (PSI), Kazan, Tatarstan, Russian Federation"
+	},
+	{
+		"year": 2015,
+		"kind": "Contributed",
+		"title": "Interacting with Modal Logics in the Coq Proof Assistant",
+		"event": "10th International Computer Science Symposium in Russia (CSR), Listvyanka, Lake Baikal, Russia"
+	},
+	{
+		"year": 2015,
+		"kind": "Contributed",
+		"title": "Computer-Assisted Analysis of the Anderson-Hájek Controversy",
+		"event": "1st World Congress on Logic and Religion, João Pessoa, Brazil"
+	},
+	{
+		"year": 2014,
+		"kind": "Invited",
+		"title": "Automated and Interactive Theorem Proving for Modal Logics via Embedding into Classical Higher-Order Logic",
+		"event": "Non-Classical Proofs Workshop, Vienna, Austria"
+	},
+	{
+		"year": 2014,
+		"kind": "Contributed",
+		"title": "The Skeptik Proof Compression System",
+		"event": "(Joint session of) 7th IJCAR and 26th CAV conferences, Vienna, Austria"
+	},
+	{
+		"year": 2014,
+		"kind": "Contributed",
+		"title": "Formalization and Automated Verification of Gödel's Proof of God's Existence",
+		"event": "4th World Congress on the Square of Opposition, Vatican"
+	},
+	{
+		"year": 2014,
+		"kind": "Contributed",
+		"title": "High-Performance Automated Theorem Proving",
+		"event": "Vienna Scientific Cluster User Workshop, Neusiedl-am-See, Austria"
+	},
+	{
+		"year": 2014,
+		"kind": "Contributed",
+		"title": "Proof Compression in the Vienna Scientific Cluster",
+		"event": "Vienna Scientific Cluster User Workshop, Neusiedl-am-See, Austria"
+	},
+	{
+		"year": 2013,
+		"kind": "Seminar",
+		"title": "Formalization and Automated Verification of Gödel's Proof of God's Existence",
+		"event": "Free University of Berlin, Berlin, Germany"
+	},
+	{
+		"year": 2013,
+		"kind": "Seminar",
+		"title": "Techniques for Proof Compression",
+		"event": "Logic and Semantics group at the Institute of Cybernetics, Tallinn, Estonia"
+	},
+	{
+		"year": 2013,
+		"kind": "Contributed",
+		"title": "Compression of Propositional Resolution Proofs by Lowering Subproofs",
+		"event": "(Joint session of) 22nd Tableaux and 15th FroCoS Conferences, Nancy, France"
+	},
+	{
+		"year": 2012,
+		"kind": "Seminar",
+		"title": "Cut-elimination and Cut-introduction by Resolution",
+		"event": "Stanford University's Logic Group, Palo Alto, California, USA"
+	},
+	{
+		"year": 2012,
+		"kind": "Seminar",
+		"title": "Proof Compression: Propositional Resolution",
+		"event": "Stanford Research Institute (SRI), Menlo Park, California, USA"
+	},
+	{
+		"year": 2012,
+		"kind": "Contributed",
+		"title": "Contextual Natural Deduction",
+		"event": "1st Workshop of the Amadeus Project on Proof Compression, Vienna, Austria"
+	},
+	{
+		"year": 2011,
+		"kind": "Seminar",
+		"title": "Proof Compression: CIRes and Resolution Hypergraphs",
+		"event": "PPS's workgroup on Théorie des Types et Réalisabilité in INRIA, Paris, France"
+	},
+	{
+		"year": 2011,
+		"kind": "Contributed",
+		"title": "A Deep Natural Deduction Calculus",
+		"event": "2nd Workshop on Structural Proof Theory, Innsbruck, Austria"
+	},
+	{
+		"year": 2011,
+		"kind": "Contributed",
+		"title": "Compression of Propositional Resolution Proofs",
+		"event": "2nd Workshop on Structural Proof Theory, Innsbruck, Austria"
+	},
+	{
+		"year": 2011,
+		"kind": "Contributed",
+		"title": "Compression of Propositional Resolution Proofs via Partial Regularization",
+		"event": "23rd International Conference on Automated Deduction (CADE), Wroclaw, Poland"
+	},
+	{
+		"year": 2011,
+		"kind": "Contributed",
+		"title": "Quantifier Inference Rules in the Proof Format of VeriT",
+		"event": "1st Workshop on Proof Exchange for Theorem Proving (PxTP), Wroclaw, Poland"
+	},
+	{
+		"year": 2010,
+		"kind": "Contributed",
+		"title": "Physics and Proof Theory",
+		"event": "3rd International Workshop on Physics and Computation, Nile, Egypt, 2010"
+	},
+	{
+		"year": 2010,
+		"kind": "Contributed",
+		"title": "Exploring and Exploiting Algebraic and Graphical Properties of Resolution",
+		"event": "8th International Workshop on Satisfiability Modulo Theories (SMT), 5th Federated Logic Conference (FLoC), Edinburgh, Scotland"
+	},
+	{
+		"year": 2010,
+		"kind": "Contributed",
+		"title": "Proof Compression with the CIRes Method",
+		"event": "6th Computability in Europe Conference, Ponta Delgada, Azores, Portugal"
+	},
+	{
+		"year": 2010,
+		"kind": "Contributed",
+		"title": "Atomic Cut Introduction by Resolution: Proof Structuring and Compression",
+		"event": "16th Int. Conf. on Logic for Programming, AI and Reasoning (LPAR), Dakar, Senegal"
+	},
+	{
+		"year": 2009,
+		"kind": "Seminar",
+		"title": "Clause Sets and Projections for Cut-Elimination by Resolution",
+		"event": "INRIA's Calligramme Team, Nancy, France"
+	},
+	{
+		"year": 2009,
+		"kind": "Seminar",
+		"title": "Análise e Transformação de Provas Matemáticas pela Eliminação de Cortes",
+		"event": "Center of Logic, Epistemology and History of Science at University of Campinas, Brazil"
+	},
+	{
+		"year": 2009,
+		"kind": "Contributed",
+		"title": "Resolution Refinements for Cut-Elimination based on Reductive Methods",
+		"event": "2nd Workshop on Structures and Deduction, European Summer School of Logic, Language and Information, Bordeaux, France"
+	},
+	{
+		"year": 2009,
+		"kind": "Contributed",
+		"title": "Atomic-Cut-Introduction (and Proof Compression) by Resolution: Preliminary Investigations",
+		"event": "8th Conference on Proof, Computation and Complexity, Nancy, France"
+	},
+	{
+		"year": 2008,
+		"kind": "Contributed",
+		"title": "Herbrand Sequent Extraction for Mathematical Knowledge Management",
+		"event": "7th Int. Conference on Mathematical Knowledge Management, Birmingham, England"
+	},
+	{
+		"year": 2008,
+		"kind": "Contributed",
+		"title": "Proof Analysis with CERes, HLK and ProofTool",
+		"event": "W. on Empirically Successful Automated Reasoning for Math., Birmingham, England"
+	},
+	{
+		"year": 2008,
+		"kind": "Contributed",
+		"title": "Herbrand Sequent Extraction",
+		"event": "2nd Workshop on Classical Logic and Computation, Reyjkjavik, Iceland"
+	},
+	{
+		"year": 2008,
+		"kind": "Contributed",
+		"title": "Cut-Elimination by Resolution and Herbrand Sequent Extraction",
+		"event": "Workshop on Deep Inference, Nancy, France"
+	},
+	{
+		"year": 2008,
+		"kind": "Contributed",
+		"title": "Herbrand Sequent Extraction",
+		"event": "Computational Logic Student Workshop, Lisbon, Portugal"
+	}
+]

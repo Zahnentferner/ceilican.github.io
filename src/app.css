@@ -1,0 +1,163 @@
+:root {
+	/* Follows the system until the toggle sets data-theme. */
+	color-scheme: light dark;
+
+	--bg: light-dark(#f7f5ef, #16150f);
+	--surface: light-dark(#ffffff, #1f1d16);
+	--border: light-dark(#dfdacd, #38352a);
+	--text: light-dark(#1b1a17, #f2eee2);
+	--text-muted: light-dark(#4c473d, #c3bdac);
+	--text-dim: light-dark(#6b6558, #9d9785);
+
+	/* Yellow is unreadable as text on a light background, so --link is ink there and
+	   the yellow is carried by the underline. On dark backgrounds the text is yellow too. */
+	--accent: light-dark(#f5b800, #ffcf33);
+	--link: light-dark(#1b1a17, #ffcf33);
+	--on-accent: #1b1a17;
+	/* A yellow ring is too faint on the light background. */
+	--focus: light-dark(#1b1a17, #ffcf33);
+
+	--serif: 'EB Garamond Variable', Garamond, Georgia, serif;
+	--sans: 'Source Sans 3 Variable', 'Helvetica Neue', Arial, sans-serif;
+	--mono: 'JetBrains Mono Variable', Menlo, monospace;
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--sans);
+	font-size: 1.0625rem;
+	line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--serif);
+	font-weight: 500;
+	line-height: 1.2;
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: clamp(2.3rem, 6vw, 3.4rem);
+	line-height: 1.08;
+	letter-spacing: -0.01em;
+}
+
+h2 {
+	font-size: 1.6rem;
+}
+
+h3 {
+	font-size: 1.3rem;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+ul,
+ol {
+	list-style: none;
+}
+
+a {
+	color: var(--link);
+	text-decoration: underline;
+	text-decoration-color: var(--accent);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.18em;
+	transition:
+		background-color 0.15s,
+		color 0.15s;
+}
+
+a:hover {
+	background: var(--accent);
+	color: var(--on-accent);
+}
+
+:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+::selection {
+	background: var(--accent);
+	color: var(--on-accent);
+}
+
+.wrap {
+	width: 100%;
+	max-width: 62rem;
+	margin-inline: auto;
+	padding-inline: 1.5rem;
+}
+
+.meta {
+	font-family: var(--mono);
+	font-size: 0.78rem;
+	color: var(--text-dim);
+}
+
+.pill {
+	display: inline-block;
+	padding: 0.3rem 0.85rem;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	background: none;
+	color: var(--text-muted);
+	font-family: var(--mono);
+	font-size: 0.78rem;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color 0.15s,
+		border-color 0.15s,
+		color 0.15s;
+}
+
+.pill:hover,
+.pill[aria-pressed='true'] {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--on-accent);
+}
+
+.page-head {
+	padding-block: 3.5rem 2rem;
+}
+
+.page-head p {
+	max-width: 42rem;
+	margin-top: 0.9rem;
+	color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+	}
+}
