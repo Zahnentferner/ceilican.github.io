@@ -13,7 +13,7 @@
 	<img src="/portrait.jpg" width="360" height="400" alt="Portrait of {site.name}" fetchpriority="high" />
 	<div>
 		<h1>{site.name}</h1>
-		<p class="roles">{site.roles.join(', ')}</p>
+		<p class="roles">{site.roles.join(', ')}.</p>
 		<p class="fields">{site.fields.join(', ')}.</p>
 	</div>
 </div>

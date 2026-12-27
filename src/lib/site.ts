@@ -5,15 +5,17 @@ export const site = {
 	/** Used in page metadata and llms.txt; the home page shows roles and fields. */
 	tagline:
 		'Logician and computer scientist working on automated reasoning, proof theory and formally verified blockchain protocols.',
-	roles: ['Father', 'Engineer', 'Scientist', 'Logician', 'Manager', 'Founder'],
+	roles: ['Father', 'Founder', 'Logician', 'Engineer', 'Scientist', 'Manager'],
 	fields: [
-		'Higher-Order Logics',
-		'Modal Logics',
+		'Logics (Higher-Order, Modal, Probabilistic)',
 		'Proof Theory',
 		'Automated Reasoning',
 		'Formal Methods',
+		'SAT and SMT',
 		'Artificial Intelligence',
 		'Astrophysics',
+		'Philosophy',
+		'Theology',
 		'FinTech',
 		'Digital Assets',
 		'Cryptocurrencies',
