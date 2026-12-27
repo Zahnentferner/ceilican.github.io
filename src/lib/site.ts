@@ -27,11 +27,11 @@ export const site = {
 };
 
 export const profiles = [
+	{ label: 'Telegram', url: 'https://t.me/Zahnentferner' },
 	{ label: 'GitHub', url: 'https://github.com/Zahnentferner' },
 	{ label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=m8dFEawAAAAJ' },
 	{ label: 'DBLP', url: 'https://dblp.org/pers/hd/p/Paleo:Bruno_Woltzenlogel' },
-	{ label: 'LinkedIn', url: 'https://www.linkedin.com/in/brunowp' },
-	{ label: 'Telegram', url: 'https://t.me/Zahnentferner' }
+	{ label: 'LinkedIn', url: 'https://www.linkedin.com/in/brunowp' }
 ];
 
 /** Every page except the home page. Drives the tabs, home buttons, sitemap and llms.txt. */
