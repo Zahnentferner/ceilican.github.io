@@ -1,18 +1,21 @@
 <script lang="ts">
-	import type { Publication } from '#lib/publications.ts';
+	import Authors from '#lib/components/Authors.svelte';
+	import CopyButton from '#lib/components/CopyButton.svelte';
+	import ShareButton from '#lib/components/ShareButton.svelte';
+	import { pagePath, pageUrl, type Publication } from '#lib/publications.ts';
 
 	let { publication: p }: { publication: Publication } = $props();
-
-	const mine = new Set(['Bruno Woltzenlogel Paleo', 'J. Zahnentferner']);
 </script>
 
 <li>
-	<h3>{#if p.url}<a href={p.url}>{p.title}</a>{:else}{p.title}{/if}</h3>
-	<p class="authors">
-		{#each p.authors as author, i}{i ? ', ' : ''}{#if mine.has(author)}<strong>{author}</strong
-				>{:else}{author}{/if}{/each}
-	</p>
+	<h3><a href={pagePath(p)}>{p.title}</a></h3>
+	<p class="authors"><Authors authors={p.authors} /></p>
 	<p class="meta">{[p.type, p.venue, p.year].filter(Boolean).join(' · ')}</p>
+	<div class="actions">
+		{#if p.pdf}<a class="pill" href="{pagePath(p)}#read">Read PDF</a>{/if}
+		<CopyButton text={p.bibtex} label="Copy citation" />
+		<ShareButton title={p.title} url={pageUrl(p)} />
+	</div>
 	{#if p.abstract}
 		<details>
 			<summary>Abstract</summary>
@@ -23,7 +26,7 @@
 
 <style>
 	li + :global(li) {
-		margin-top: 1.6rem;
+		margin-top: 2rem;
 	}
 
 	h3 {
@@ -35,13 +38,15 @@
 		color: var(--text-muted);
 	}
 
-	strong {
-		font-weight: 600;
-		color: var(--text);
-	}
-
 	.meta {
 		margin-top: 0.15rem;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin-top: 0.5rem;
 	}
 
 	details {

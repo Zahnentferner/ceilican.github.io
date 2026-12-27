@@ -1,6 +1,10 @@
 // Regenerates src/lib/data/{publications,talks}.json from the private, git-ignored data/cv.md,
 // and static/publications.bib from data/publications.bib.
-import { readFileSync, writeFileSync } from 'node:fs';
+//
+// PDFs: static/publications/<slug>.pdf holds the copy shown on the paper's page, and
+// scripts/pdf-sources.json records where each one came from. A paper that has a source but no file
+// only gets a link.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const cv = readFileSync('data/cv.md', 'utf8');
 
@@ -74,6 +78,46 @@ const DEAD_LINKS = new Set([
 	'https://verit.loria.fr/papers/pxtp2011.pdf',
 	'https://drive.google.com/file/d/1b0LvLwME64-e8Hie_O46HDb32nHv9p8/view?usp=sharing'
 ]);
+const PDF_SOURCES = JSON.parse(readFileSync('scripts/pdf-sources.json', 'utf8'));
+
+// DOIs that are not part of the URL in the CV.
+const DOIS = {
+	'bwp-2023-djed': '10.1109/icbc56567.2023.10174901',
+	'bwp-2023-stablecoins': '10.1007/978-3-031-48806-1_13',
+	'bwp-2021-lifting': '10.1093/logcom/exaa065',
+	'bwp-2019-greedy': '10.1007/s10009-017-0459-0',
+	'bwp-2019-complexity': '10.1017/s0960129518000476',
+	'bwp-2018-para': '10.1007/978-3-319-98797-2_7',
+	'bwp-2018-conflict': '10.1007/s10817-017-9408-6',
+	'bwp-2017-ontological': '10.1007/978-3-319-45062-9_18',
+	'bwp-2017-variants': '10.1007/s11225-016-9700-1',
+	'bwp-2017-np': '10.1007/s10703-017-0283-x',
+	'bwp-2017-reducing': '10.1093/logcom/exu075',
+	'bwp-2017-proceedings': '10.4204/eptcs.262.0',
+	'bwp-2015-higher': '10.1007/978-3-319-21768-0_2',
+	'bwp-2015-interacting': '10.1007/978-3-319-20297-6_25',
+	'bwp-2015-compression': '10.1007/978-3-319-21401-6_24',
+	'bwp-2015-implementation': '10.1007/978-3-319-41579-6_24',
+	'bwp-2014-automating': '10.3233/978-1-61499-419-0-93',
+	'bwp-2014-skeptik': '10.1007/978-3-319-08587-6_29',
+	'bwp-2014-proceedings': '10.4204/eptcs.167.0',
+	'bwp-2013-compression': '10.1007/978-3-642-40537-2_7',
+	'bwp-2013-contextual': '10.1007/978-3-642-35722-0_27',
+	'bwp-2013-prooftool': '10.4204/eptcs.118.1',
+	'bwp-2012-physics': '10.1016/j.amc.2011.06.058',
+	'bwp-2012-ceres': '10.4230/lipics.csl.2012.485',
+	'bwp-2011-exploiting': '10.1007/978-3-642-22438-6_18',
+	'bwp-2011-compression': '10.1007/978-3-642-22438-6_19',
+	'bwp-2010-atomic': '10.1007/978-3-642-17511-4_26',
+	'bwp-2010-system': '10.1007/978-3-642-14203-1_36',
+	'bwp-2009-clausal': '10.1007/978-3-540-92687-0_15',
+	'bwp-2008-herbrand': '10.1007/978-3-540-85110-3_38',
+	'bwp-2005-brazilian': '10.1088/0264-9381/22/10/011',
+	'bwp-2005-brazilian-b': '10.1142/9789812704030_0248',
+	'bwp-2004-brazilian': '10.1088/0264-9381/21/5/011',
+	'bwp-2004-can': '10.1088/0264-9381/21/5/020'
+};
+
 const alive = (url) => (DEAD_LINKS.has(url) ? undefined : url);
 
 // Topics offered as filters on the publications page. Names must match src/lib/topics.ts.
@@ -111,15 +155,21 @@ for (const block of section('## Publications').split(/\n(?=- \*\*|### )/)) {
 	const id = field('BibTeX key')?.replace(/`/g, '');
 	if (!type || !id || EXCLUDE.has(id) || seen.has(id)) continue;
 	seen.add(id);
+	const url = alive(field('URL')?.replace(/[<>]/g, ''));
+	const slug = id.replace('bwp-', '');
 	publications.push({
 		id,
+		slug,
 		type,
 		topics: topicsOf(id),
 		title: block.match(/^- \*\*(.*?)\*\*/)[1],
 		authors: authors(field('Authors')),
 		venue: clean(field('Venue') ?? ''),
 		year: Number(field('Year')),
-		url: alive(field('URL')?.replace(/[<>]/g, '')),
+		url,
+		doi: DOIS[id] ?? url?.match(/\/(10\.\d{4,}\/[^?#]+)$/)?.[1],
+		pdf: existsSync(`static/publications/${slug}.pdf`),
+		pdfSource: PDF_SOURCES[id],
 		abstract: field('Abstract'),
 		...FIXES[id]
 	});
@@ -146,23 +196,60 @@ const talks = TALKS.flatMap(([heading, kind]) =>
 		.map((line) => {
 			const m = line.match(/^- \*\*(\d{4})\S*\*\*: (?:\[\*(.+?)\*\]\((.+?)\)|\*(.+?)\*)(?=[.,]? |\.?$)[.,]? ?(.*)$/);
 			if (!m) throw new Error(`Cannot parse talk: ${line}`);
-			return { year: Number(m[1]), kind, title: m[2] ?? m[4], url: alive(m[3]), event: m[5] };
+			return { year: Number(m[1]), kind, title: m[2] ?? m[4], url: alive(m[3]), event: m[5].replace('Ergoverssary', 'Ergoversary') };
 		})
 );
 talks.sort((a, b) => b.year - a.year);
 
 const write = (name, value) =>
 	writeFileSync(`src/lib/data/${name}.json`, JSON.stringify(value, null, '\t') + '\n');
-write('publications', publications);
-write('talks', talks);
 
 // --- BibTeX ---------------------------------------------------------------
 
-// Drop the reminders to self about records that still need checking.
-const bib = readFileSync('data/publications.bib', 'utf8').replace(
-	/^ *note *= *\{[^\n]*\bverify full name[^\n]*\},?\n/gm,
-	''
-);
-writeFileSync('static/publications.bib', bib);
+const VENUE_FIELDS = ['journal', 'booktitle', 'school', 'howpublished'];
 
+/** Applies FIXES to an entry, and drops the reminders to self about records that need checking. */
+function correct(entry, id) {
+	entry = entry.replace(/^ *note *= *\{[^\n]*\bverify full name[^\n]*\},?\n/gm, '');
+	const { venue, title } = FIXES[id] ?? {};
+	const set = (names, value) => {
+		const field = new RegExp(`^( *(?:${names.join('|')}) *= *)\\{.*\\}(,?)$`, 'm');
+		if (!field.test(entry)) throw new Error(`No field ${names} in ${id}`);
+		entry = entry.replace(field, (_, start, end) => `${start}{${value}}${end}`);
+	};
+	if (venue) set(VENUE_FIELDS, venue.replace('Ph.D. thesis, ', ''));
+	if (title) set(['title'], title.replace('UTXOma', '{UTXOma}'));
+	return entry;
+}
+
+const entries = new Map();
+for (const entry of readFileSync('data/publications.bib', 'utf8').split(/\n(?=@)/)) {
+	const id = entry.match(/^@\w+\{([^,]+),/)?.[1];
+	// The first of two entries with the same key wins: BibTeX rejects repeated keys.
+	if (id && !entries.has(id)) entries.set(id, correct(entry.trim(), id));
+}
+writeFileSync('static/publications.bib', [...entries.values()].join('\n\n') + '\n');
+
+/** The entry to copy: without abstract, keywords and notes, and with the DOI. */
+function citation({ id, doi, slug }) {
+	const [head, ...lines] = entries.get(id).split('\n');
+	const fields = lines
+		.filter((l) => /^ *\w+ *= /.test(l) && !/^ *(abstract|keywords|note|url|doi) *=/.test(l))
+		.map((l) => l.replace(/,$/, '').replace(/^ *(\w+) *= */, '  $1 = '));
+	if (doi) fields.push(`  doi = {${doi}}`);
+	fields.push(`  url = {https://paleo.woltzenlogel.org/publications/${slug}}`);
+	return `${head}\n${fields.join(',\n')}\n}`;
+}
+for (const p of publications) {
+	const field = (name) =>
+		entries.get(p.id).match(new RegExp(`^ *${name} *= *\\{(.*)\\},?$`, 'm'))?.[1];
+	p.container = VENUE_FIELDS.map(field).find(Boolean)?.replace(/[{}\\]/g, '');
+	p.volume = field('volume');
+	p.number = field('number');
+	p.pages = field('pages')?.replace('--', '–');
+	p.bibtex = citation(p);
+}
+
+write('publications', publications);
+write('talks', talks);
 console.log(`${publications.length} publications, ${talks.length} talks`);

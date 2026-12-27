@@ -54,7 +54,7 @@
 		Some of my blockchain papers appear under the pseudonym J. Zahnentferner. See also
 		<a href="https://scholar.google.com/citations?user=m8dFEawAAAAJ">Google Scholar</a> and
 		<a href="https://dblp.org/pers/hd/p/Paleo:Bruno_Woltzenlogel">DBLP</a>, or download the
-		<a href="/publications.bib" download>BibTeX file</a>.
+		<a href="/publications.bib" download>BibTeX file</a> of all publications.
 	</p>
 </div>
 

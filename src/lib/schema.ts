@@ -1,10 +1,16 @@
-import { publications } from '#lib/publications.ts';
+import {
+	isMine,
+	pageUrl,
+	pdfPath,
+	publications,
+	recordUrl,
+	type Publication
+} from '#lib/publications.ts';
 import { site, profiles, tabs } from '#lib/site.ts';
 import { software } from '#lib/software.ts';
 
 const personId = `${site.url}/#person`;
 const ref = { '@id': personId };
-const own = new Set(['Bruno Woltzenlogel Paleo', 'J. Zahnentferner']);
 
 export const person = {
 	'@type': 'Person',
@@ -58,20 +64,41 @@ const workType: Record<string, string> = {
 	Report: 'Report'
 };
 
-export const publicationList = [
+const work = (p: Publication) => ({
+	'@type': workType[p.type] ?? 'ScholarlyArticle',
+	'@id': `${pageUrl(p)}#work`,
+	name: p.title,
+	headline: p.title,
+	author: p.authors
+		.filter((a) => a !== 'et al.')
+		.map((name) => (isMine(name) ? ref : { '@type': 'Person', name })),
+	datePublished: String(p.year),
+	url: pageUrl(p)
+});
+
+export const publicationList = [person, list(publications.map(work))];
+
+export const publicationPage = (p: Publication) => [
 	person,
-	list(
-		publications.map((p) => ({
-			'@type': workType[p.type] ?? 'ScholarlyArticle',
-			name: p.title,
-			author: p.authors
-				.filter((a) => a !== 'et al.')
-				.map((name) => (own.has(name) ? ref : { '@type': 'Person', name })),
-			datePublished: String(p.year),
-			url: p.url,
-			about: p.topics.length ? p.topics : undefined
-		}))
-	)
+	{
+		...work(p),
+		mainEntityOfPage: pageUrl(p),
+		abstract: p.abstract,
+		keywords: p.topics.length ? p.topics : undefined,
+		image: `${site.url}/og/${p.slug}.png`,
+		isPartOf: p.container ? { '@type': 'PublicationVolume', name: p.container } : undefined,
+		pagination: p.pages,
+		sameAs: recordUrl(p),
+		identifier: p.doi ? { '@type': 'PropertyValue', propertyID: 'DOI', value: p.doi } : undefined,
+		isAccessibleForFree: p.pdf || undefined,
+		encoding: p.pdf
+			? {
+					'@type': 'MediaObject',
+					encodingFormat: 'application/pdf',
+					contentUrl: site.url + pdfPath(p)
+				}
+			: undefined
+	}
 ];
 
 export const softwareList = [
