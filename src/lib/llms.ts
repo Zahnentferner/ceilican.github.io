@@ -11,6 +11,7 @@ import {
 } from '#lib/publications.ts';
 import { profiles, site, tabs } from '#lib/site.ts';
 import { software } from '#lib/software.ts';
+import { podcasts, press } from '#lib/media.ts';
 import { talks } from '#lib/talks.ts';
 import { topics } from '#lib/topics.ts';
 
@@ -131,4 +132,12 @@ ${publications
 ## Talks
 
 ${lines(talks.map((t) => `${t.year}, ${t.kind}: ${link(t.title, t.url)}. ${t.event}`))}
+
+## Podcasts and X Spaces
+
+${lines(podcasts.map((t) => `${t.year}, ${t.kind}: ${link(t.title, t.url)}. ${t.event}`))}
+
+## Press on Gödel's ontological argument
+
+${lines(press.map((a) => `${a.date}, ${a.outlet} (${a.language}): ${link(a.title, a.url)}`))}
 `;

@@ -39,55 +39,6 @@
 		"event": "Ergo Summit"
 	},
 	{
-		"year": 2024,
-		"kind": "Podcast",
-		"title": "Ethereum Classic Stable Dollar",
-		"url": "https://x.com/ETCGrantsDao/status/1830565603947807036",
-		"event": "With Andrea Dal Mas, Xmei Lin and David Kim. 60-min Twitter Space about Ethereum Classic Stable Dollar's launch"
-	},
-	{
-		"year": 2024,
-		"kind": "Podcast",
-		"title": "Gold On-Chain",
-		"url": "https://x.com/ergo_platform/status/1821939580808974808",
-		"event": "With Alexander Chepurnoy and qx(). 60-min Twitter Space about Gluon Gold on Ergo, dexyGold, Ergo's gold oracle and gold-pegged stablecoins in general"
-	},
-	{
-		"year": 2024,
-		"kind": "Podcast",
-		"title": "Dapp Central's Interview about Catalyst Proposals",
-		"url": "https://www.youtube.com/watch?v=20nNW5TR3jw",
-		"event": "38-min interview about Djed, Gluon, hodlCoin and the 6 Catalyst proposals of The Stable Order"
-	},
-	{
-		"year": 2024,
-		"kind": "Podcast",
-		"title": "Learn Cardano Podcast's Interview about Catalyst Proposals",
-		"url": "https://www.youtube.com/watch?v=k8EmxRvvv5g",
-		"event": "24-min interview about Djed, Gluon, hodlCoin and the 6 Catalyst proposals of The Stable Order"
-	},
-	{
-		"year": 2024,
-		"kind": "Podcast",
-		"title": "Proof of Integrity Twitter Space",
-		"url": "https://x.com/APRENDOlatam/status/1791187116124262669",
-		"event": "60-min Twitter Space about Djed and the 6 Catalyst proposals"
-	},
-	{
-		"year": 2024,
-		"kind": "Podcast",
-		"title": "Blueshift AMA",
-		"url": "https://twitter.com/i/spaces/1RDGllRjOOkGL/peek",
-		"event": "Twitter Space about the Djed Alliance"
-	},
-	{
-		"year": 2024,
-		"kind": "Podcast",
-		"title": "Gluon, Djed, Ergo Dev Update",
-		"url": "https://youtu.be/JVLGw5q3Uww",
-		"event": "With qx(). 60-min conversation about Djed and Gluon"
-	},
-	{
 		"year": 2023,
 		"kind": "Invited",
 		"title": "Gluon W±",

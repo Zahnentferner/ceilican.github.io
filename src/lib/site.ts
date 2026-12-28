@@ -46,9 +46,16 @@ export const tabs = [
 	{
 		path: '/talks',
 		label: 'Talks',
-		summary: 'Conferences, seminars and podcasts',
+		summary: 'Conferences, workshops and seminars',
 		description:
-			'Invited talks, seminars, conference talks and podcasts by Dr. Bruno Woltzenlogel Paleo, with links to recordings.'
+			'Invited talks, seminars and conference talks by Dr. Bruno Woltzenlogel Paleo, with links to recordings and slides.'
+	},
+	{
+		path: '/media',
+		label: 'Media',
+		summary: 'Podcasts, X Spaces, radio and press',
+		description:
+			"Podcasts, X Spaces and interviews with Dr. Bruno Woltzenlogel Paleo, and press coverage of the computer verification of Gödel's ontological argument."
 	},
 	{
 		path: '/software',

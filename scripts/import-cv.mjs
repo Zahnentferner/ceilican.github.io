@@ -1,4 +1,4 @@
-// Regenerates src/lib/data/{publications,talks}.json from the private, git-ignored data/cv.md,
+// Regenerates src/lib/data/{publications,talks,podcasts}.json from the private, git-ignored data/cv.md,
 // and static/publications.bib from data/publications.bib.
 //
 // PDFs: static/publications/<slug>.pdf holds the copy shown on the paper's page, and
@@ -185,11 +185,11 @@ publications.sort((a, b) => b.year - a.year);
 const TALKS = [
 	['### Invited Talks in Conferences and Workshops', 'Invited'],
 	['### Invited Talks in Seminars', 'Seminar'],
-	['### Contributed Talks in Conferences and Workshops', 'Contributed'],
-	['### Outreach: Podcasts and Twitter Spaces', 'Podcast']
+	['### Contributed Talks in Conferences and Workshops', 'Contributed']
 ];
+const PODCASTS = [['### Outreach: Podcasts and Twitter Spaces', 'Podcast']];
 
-const talks = TALKS.flatMap(([heading, kind]) =>
+const parseTalks = ([heading, kind]) =>
 	section(heading)
 		.split('\n')
 		.filter((l) => l.startsWith('- '))
@@ -197,9 +197,11 @@ const talks = TALKS.flatMap(([heading, kind]) =>
 			const m = line.match(/^- \*\*(\d{4})\S*\*\*: (?:\[\*(.+?)\*\]\((.+?)\)|\*(.+?)\*)(?=[.,]? |\.?$)[.,]? ?(.*)$/);
 			if (!m) throw new Error(`Cannot parse talk: ${line}`);
 			return { year: Number(m[1]), kind, title: m[2] ?? m[4], url: alive(m[3]), event: m[5].replace('Ergoverssary', 'Ergoversary') };
-		})
-);
-talks.sort((a, b) => b.year - a.year);
+		});
+const talks = TALKS.flatMap(parseTalks).sort((a, b) => b.year - a.year);
+const podcasts = PODCASTS.flatMap(parseTalks)
+	.map((p) => (/^https:\/\/(x|twitter)\.com/.test(p.url) ? { ...p, kind: 'X Space' } : p))
+	.sort((a, b) => b.year - a.year);
 
 const write = (name, value) =>
 	writeFileSync(`src/lib/data/${name}.json`, JSON.stringify(value, null, '\t') + '\n');
@@ -252,4 +254,5 @@ for (const p of publications) {
 
 write('publications', publications);
 write('talks', talks);
-console.log(`${publications.length} publications, ${talks.length} talks`);
+write('podcasts', podcasts);
+console.log(`${publications.length} publications, ${talks.length} talks, ${podcasts.length} podcasts and X Spaces`);

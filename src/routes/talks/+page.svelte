@@ -12,7 +12,7 @@
 
 <div class="page-head">
 	<h1>Talks</h1>
-	<p>Conference and seminar talks, podcasts and interviews. Linked titles lead to a recording or slides.</p>
+	<p>Conference, workshop and seminar talks. Linked titles lead to a recording or slides.</p>
 </div>
 
 {#each byYear(talks) as [year, items] (year)}

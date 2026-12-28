@@ -1,12 +1,20 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	type Props = { title: string; href?: string; meta?: string; text?: string; children?: Snippet };
-	let { title, href, meta, text, children }: Props = $props();
+	type Props = {
+		title: string;
+		/** Language of the title, if it is not English. */
+		lang?: string;
+		href?: string;
+		meta?: string;
+		text?: string;
+		children?: Snippet;
+	};
+	let { title, lang, href, meta, text, children }: Props = $props();
 </script>
 
 <li>
-	<h3>{#if href}<a {href}>{title}</a>{:else}{title}{/if}</h3>
+	<h3 {lang}>{#if href}<a {href}>{title}</a>{:else}{title}{/if}</h3>
 	{#if meta}<p class="meta">{meta}</p>{/if}
 	{#if text}<p class="body">{text}</p>{:else if children}<p class="body">{@render children()}</p>{/if}
 </li>
