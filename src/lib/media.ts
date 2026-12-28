@@ -215,6 +215,13 @@ export const press: Article[] = [
 		url: 'https://www.tendencias21.es/Verificacion-informatica-de-la-existencia-de-Dios-y-filosofia-asistida-por-ordenadores_a26482.html'
 	},
 	{
+		date: '2013-11-03',
+		language: 'Italian',
+		outlet: 'la Repubblica',
+		title: 'Se un computer pensa di voler dimostrare',
+		url: 'http://ricerca.repubblica.it/repubblica/archivio/repubblica/2013/11/03/se-un-computer-pensa-di-voler-dimostrare.html'
+	},
+	{
 		date: '2013-11-01',
 		language: 'Portuguese',
 		outlet: 'History Channel Latin America',
@@ -285,6 +292,13 @@ export const press: Article[] = [
 		url: 'https://www.theepochtimes.com/scientists-prove-god-exists-german-scientists-say-they-have_335543.html'
 	},
 	{
+		date: '2013-10-30',
+		language: 'English',
+		outlet: 'Jobs & Hire',
+		title: 'Scientists Prove God Exists With Ordinary MacBook',
+		url: 'https://www.jobsnhire.com/articles/6508/20131030/scientists-prove-god-exists-ordinary-macbooks-help.htm'
+	},
+	{
 		date: '2013-10-29',
 		language: 'English',
 		outlet: 'International Business Times',
@@ -325,6 +339,13 @@ export const press: Article[] = [
 		outlet: 'Instituto Humanitas Unisinos',
 		title: 'Cientistas da computação "provam" existência de Deus',
 		url: 'https://ihu.unisinos.br/noticias/525076-cientistas-da-computacao-qprovamq-existencia-de-deus'
+	},
+	{
+		date: '2013-10-29',
+		language: 'English',
+		outlet: 'International Business Times Australia',
+		title: "Apple's MacBook Helped Researchers Proved Mathematical Model for God is Correct, Goedel's God theorem is True",
+		url: 'https://ibtimes.com.au/apples-macbook-helped-researchers-proved-mathematical-model-god-correct-goedels-god-theorem-true'
 	},
 	{
 		date: '2013-10-28',
@@ -423,6 +444,13 @@ export const press: Article[] = [
 		outlet: 'Zee News',
 		title: 'Researchers use Apple MacBook to prove God exists',
 		url: 'https://zeenews.india.com/news/world/researchers-use-apple-macbook-to-prove-god-exists_886051.html'
+	},
+	{
+		date: '2013-10-26',
+		language: 'English',
+		outlet: 'Business Standard',
+		title: 'Researchers use Apple MacBook to prove God exists',
+		url: 'https://www.business-standard.com/article/news-ani/researchers-use-apple-macbook-to-prove-god-exists-113102600200_1.html'
 	},
 	{
 		date: '2013-10-25',
